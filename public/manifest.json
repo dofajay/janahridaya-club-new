@@ -1,0 +1,18 @@
+{
+  "name": "Janahridaya Souhrida Koottayma",
+  "short_name": "Janahridaya",
+  "description": "ജനഹൃദയ സൗഹൃദ കൂട്ടായ്മ — Community Welfare, Wings, Study, Nature, Language Studio & Accounting",
+  "start_url": "/?standalone=1",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#10b981",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/src/assets/images/club_emblem_logo_1796841854859.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
