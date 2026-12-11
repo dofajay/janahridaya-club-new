@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  Award,
   BookOpen,
   ExternalLink,
   Film,
@@ -130,7 +131,7 @@ export function ClubSectionsView({
   const [mPlace, setMPlace] = useState('പന്നിവിഴ');
   const [bloodFilter, setBloodFilter] = useState('All');
   const [cName, setCName] = useState('');
-  const [cRole, setCRole] = useState('ജോയിന്റ് സെക്രട്ടറി');
+  const [cRole, setCRole] = useState('പ്രസിഡന്റ്');
   const [cPhone, setCPhone] = useState('');
   const [spName, setSpName] = useState('');
   const [spTier, setSpTier] = useState('Main Sponsor');
@@ -248,6 +249,153 @@ export function ClubSectionsView({
     return Array.from(map.values()).sort((x, y) => y.pts - x.pts || y.won - x.won);
   }, [state.tournaments]);
 
+  if (tab === 'committee') {
+    const sortedCommittee = [...state.committee].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const roleOptions = [
+      'പ്രസിഡന്റ്',
+      'വൈസ് പ്രസിഡന്റ്',
+      'സെക്രട്ടറി',
+      'ജോയിന്റ് സെക്രട്ടറി',
+      'ട്രഷറർ',
+      'ജോയിന്റ് ട്രഷറർ',
+      'രക്ഷാധികാരി',
+      'കമ്മിറ്റി അംഗം',
+    ];
+    return (
+      <div className="space-y-6">
+        <div className="pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Award className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              മെയിൻ പാനൽ — ഭരണസമിതി ഭാരവാഹികൾ
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              {isAdmin
+                ? 'പ്രസിഡന്റ്, സെക്രട്ടറി, ട്രഷറർ & മറ്റ് പ്രധാന ഭാരവാഹികളെ ഇവിടെ ചേർക്കാം. പേര് ഇരട്ടിപ്പ് പരിശോധന ലഭ്യമാണ്.'
+                : 'ക്ലബ്ബ് മെയിൻ പാനലിലെ ഭാരവാഹികളെ ഇവിടെ കാണാം. പുതിയ ഭാരവാഹികളെ ചേർക്കാൻ അഡ്മിൻ ലോഗിൻ ചെയ്യുക.'}
+            </p>
+          </div>
+          {!isAdmin && onRequireAdmin && (
+            <button
+              type="button"
+              onClick={onRequireAdmin}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-emerald-600 text-white shrink-0 cursor-pointer self-start"
+            >
+              <Shield className="w-3.5 h-3.5" />
+              അഡ്മിൻ ലോഗിൻ (ഭാരവാഹികളെ ചേർക്കാൻ)
+            </button>
+          )}
+        </div>
+
+        {isAdmin && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!cName.trim()) return;
+              onAddCommitteeWithDupCheck({
+                id: `local-com-${Date.now()}`,
+                name: cName.trim(),
+                role: cRole.trim() || 'ഭാരവാഹി',
+                phone: cPhone.trim(),
+                order: state.committee.length + 1,
+              });
+              setCName('');
+              setCPhone('');
+            }}
+            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3"
+          >
+            <input
+              type="text"
+              required
+              value={cName}
+              onChange={(e) => setCName(e.target.value)}
+              placeholder="ഭാരവാഹിയുടെ പേര് *"
+              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+            />
+            <div>
+              <input
+                type="text"
+                list="main-panel-roles"
+                value={cRole}
+                onChange={(e) => setCRole(e.target.value)}
+                placeholder="സ്ഥാനം (ഉദാ: പ്രസിഡന്റ്)"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+              />
+              <datalist id="main-panel-roles">
+                {roleOptions.map((r) => (
+                  <option key={r} value={r} />
+                ))}
+              </datalist>
+            </div>
+            <input
+              type="tel"
+              value={cPhone}
+              onChange={(e) => setCPhone(e.target.value)}
+              placeholder="ഫോൺ നമ്പർ"
+              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+            >
+              + മെയിൻ പാനലിൽ ചേർക്കുക
+            </button>
+          </form>
+        )}
+
+        {sortedCommittee.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-2">
+            <div className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              മെയിൻ പാനൽ (ഭാരവാഹികൾ) ഇതുവരെ ചേർത്തിട്ടില്ല.
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {isAdmin
+                ? 'മുകളിലെ ഫോം വഴി പ്രസിഡന്റ്, സെക്രട്ടറി, ട്രഷറർ തുടങ്ങിയ ഭാരവാഹികളെ ചേർക്കാം.'
+                : 'ഭാരവാഹികളെ ചേർക്കാൻ മുകളിലെ അഡ്മിൻ ലോഗിൻ ബട്ടൺ അമർത്തുക.'}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {sortedCommittee.map((c) => (
+              <div
+                key={c.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    {c.role}
+                  </div>
+                  <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5 truncate">
+                    {c.name}
+                  </div>
+                  {c.phone && (
+                    <a
+                      href={`tel:${c.phone}`}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 mt-1"
+                    >
+                      <Phone className="w-3 h-3" />
+                      {c.phone}
+                    </a>
+                  )}
+                </div>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => onDeleteCommittee(c.id)}
+                    className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                    aria-label="Delete"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   if (tab === 'members') {
     const bloodGroups = ['All', 'O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
     const filtered = state.members.filter(
@@ -258,12 +406,12 @@ export function ClubSectionsView({
         <div className="pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              ക്ലബ്ബ് അംഗങ്ങളും ഭരണസമിതിയും
+              ക്ലബ്ബ് അംഗങ്ങൾ &amp; രക്തഗ്രൂപ്പ് ഡയറക്ടറി
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
               {isAdmin
                 ? 'രക്തഗ്രൂപ്പ് തിരയലും പേര് ഇരട്ടിപ്പ് (Duplicate Name) മുന്നറിയിപ്പ് പരിശോധനയും ലഭ്യമാണ്.'
-                : 'അംഗങ്ങളെയും ഭരണസമിതിയെയും ഇവിടെ കാണാം. പുതിയ അംഗങ്ങളെ ചേർക്കാൻ അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്.'}
+                : 'അംഗങ്ങളുടെ പട്ടികയും രക്തഗ്രൂപ്പ് തിരയലും ഇവിടെ കാണാം. പുതിയ അംഗങ്ങളെ ചേർക്കാൻ അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്.'}
             </p>
           </div>
           {!isAdmin && onRequireAdmin && (
@@ -358,103 +506,30 @@ export function ClubSectionsView({
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {filtered.map((m) => (
-            <div
-              key={m.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-3"
-            >
-              <div>
-                <div className="text-xs font-semibold text-rose-600 dark:text-rose-400">
-                  {m.memberNo || 'JHK'} · Blood: {m.bloodGroup || 'N/A'}
-                </div>
-                <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{m.name}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {m.place} {m.phone ? `· ${m.phone}` : ''}
-                </div>
-              </div>
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => onDeleteMember(m.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
-                  aria-label="Delete"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">ഭരണസമിതി (Committee)</h3>
-          {isAdmin && (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!cName.trim()) return;
-              onAddCommitteeWithDupCheck({
-                id: `local-com-${Date.now()}`,
-                name: cName.trim(),
-                role: cRole.trim(),
-                phone: cPhone.trim(),
-                order: state.committee.length + 1,
-              });
-              setCName('');
-              setCPhone('');
-            }}
-            className="flex flex-wrap gap-2"
-          >
-            <input
-              type="text"
-              required
-              value={cName}
-              onChange={(e) => setCName(e.target.value)}
-              placeholder="ഭാരവാഹിയുടെ പേര് *"
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
-            />
-            <input
-              type="text"
-              value={cRole}
-              onChange={(e) => setCRole(e.target.value)}
-              placeholder="സ്ഥാനം"
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
-            />
-            <input
-              type="tel"
-              value={cPhone}
-              onChange={(e) => setCPhone(e.target.value)}
-              placeholder="ഫോൺ"
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-emerald-600 text-white cursor-pointer"
-            >
-              + സമിതിയിൽ ചേർക്കുക
-            </button>
-          </form>
-          )}
+        {filtered.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            ഇതുവരെ അംഗങ്ങളെ ചേർത്തിട്ടില്ല — അഡ്മിൻ ലോഗിൻ ചെയ്ത് പുതിയ അംഗങ്ങളെ ചേർക്കാം.
+          </div>
+        ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {state.committee.map((c) => (
+            {filtered.map((m) => (
               <div
-                key={c.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-2"
+                key={m.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-3"
               >
                 <div>
-                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{c.role}</div>
-                  <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{c.name}</div>
-                  {c.phone && (
-                    <a href={`tel:${c.phone}`} className="text-xs text-slate-500 hover:underline mt-1 inline-block">
-                      {c.phone}
-                    </a>
-                  )}
+                  <div className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                    {m.memberNo || 'JHK'} · Blood: {m.bloodGroup || 'N/A'}
+                  </div>
+                  <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{m.name}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                    {m.place} {m.phone ? `· ${m.phone}` : ''}
+                  </div>
                 </div>
                 {isAdmin && (
                   <button
                     type="button"
-                    onClick={() => onDeleteCommittee(c.id)}
+                    onClick={() => onDeleteMember(m.id)}
                     className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
                     aria-label="Delete"
                   >
@@ -464,7 +539,7 @@ export function ClubSectionsView({
               </div>
             ))}
           </div>
-        </div>
+        )}
       </div>
     );
   }
@@ -683,6 +758,10 @@ export function ClubSectionsView({
               ))
             )}
           </div>
+        ) : filteredBooks.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            ഇതുവരെ പുസ്തകങ്ങൾ ചേർത്തിട്ടില്ല — അഡ്മിൻ ലോഗിൻ ചെയ്ത് പുസ്തകങ്ങൾ ചേർക്കാം.
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredBooks.map((bk) => (
@@ -838,27 +917,38 @@ export function ClubSectionsView({
               </button>
             </form>
             )}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {sportsAcademy.map((a) => (
-                <div key={a.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3">
-                  <div>
-                    <div className="text-xs font-semibold text-emerald-600">{a.category}</div>
-                    <h4 className="text-base font-bold mt-0.5">{a.title}</h4>
-                    <div className="text-xs text-slate-500 mt-1">
-                      {a.coachName ? `കോച്ച്: ${a.coachName}` : ''} {a.schedule ? `· ${a.schedule}` : ''}
+            {sportsAcademy.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+                ഇതുവരെ സ്പോർട്സ് കോച്ചിംഗ് വിവരങ്ങൾ ചേർത്തിട്ടില്ല.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {sportsAcademy.map((a) => (
+                  <div key={a.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3">
+                    <div>
+                      <div className="text-xs font-semibold text-emerald-600">{a.category}</div>
+                      <h4 className="text-base font-bold mt-0.5">{a.title}</h4>
+                      <div className="text-xs text-slate-500 mt-1">
+                        {a.coachName ? `കോച്ച്: ${a.coachName}` : ''} {a.schedule ? `· ${a.schedule}` : ''}
+                      </div>
+                      {a.details && <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{a.details}</p>}
                     </div>
-                    {a.details && <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{a.details}</p>}
+                    {isAdmin && (
+                      <button type="button" onClick={() => onDeleteAcademy(a.id)} className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer self-start">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
-                  {isAdmin && (
-                    <button type="button" onClick={() => onDeleteAcademy(a.id)} className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer self-start">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         ) : sportsSubTab === 'points' ? (
+          pointTable.length === 0 ? (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+              പോയിന്റ് പട്ടികയ്ക്കായി ടൂർണമെന്റ് മത്സരങ്ങൾ ചേർക്കുക.
+            </div>
+          ) : (
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
@@ -881,6 +971,7 @@ export function ClubSectionsView({
               </tbody>
             </table>
           </div>
+          )
         ) : (
           <>
             {isAdmin && (
@@ -953,6 +1044,11 @@ export function ClubSectionsView({
             </form>
             )}
 
+            {state.tournaments.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+                ഇതുവരെ ടൂർണമെന്റ് മത്സരങ്ങൾ ചേർത്തിട്ടില്ല — അഡ്മിൻ ലോഗിൻ ചെയ്ത് പുതിയ മത്സരം തുടങ്ങാം.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {state.tournaments.map((m) => (
                 <div
@@ -1213,6 +1309,7 @@ export function ClubSectionsView({
                 </div>
               ))}
             </div>
+            )}
           </>
         )}
       </div>
@@ -1294,31 +1391,37 @@ export function ClubSectionsView({
         </form>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {state.notices.map((n) => (
-            <div
-              key={n.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3"
-            >
-              <div>
-                <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  {n.type === 'event' ? 'പരിപാടി' : 'അറിയിപ്പ്'} · {n.date} {n.venue ? `· ${n.venue}` : ''}
+        {state.notices.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+            ഇതുവരെ അറിയിപ്പുകളോ പരിപാടികളോ ചേർത്തിട്ടില്ല.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {state.notices.map((n) => (
+              <div
+                key={n.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    {n.type === 'event' ? 'പരിപാടി' : 'അറിയിപ്പ്'} · {n.date} {n.venue ? `· ${n.venue}` : ''}
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1">{n.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">{n.details}</p>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1">{n.title}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">{n.details}</p>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => onDeleteNotice(n.id)}
+                    className="p-1.5 text-slate-400 hover:text-rose-600 self-start cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
               </div>
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => onDeleteNotice(n.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 self-start cursor-pointer"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -1559,36 +1662,48 @@ export function ClubSectionsView({
         </form>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {state.sponsors.map((sp) => (
-            <div
-              key={sp.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
-            >
-              <div className="text-xs font-semibold text-amber-600 dark:text-amber-400">{sp.tier}</div>
-              <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{sp.name}</div>
-              {sp.details && <div className="text-xs text-slate-500 mt-1">{sp.details}</div>}
-            </div>
-          ))}
-        </div>
+        {state.sponsors.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+            ഇതുവരെ സ്പോൺസർമാരെ ചേർത്തിട്ടില്ല.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {state.sponsors.map((sp) => (
+              <div
+                key={sp.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+              >
+                <div className="text-xs font-semibold text-amber-600 dark:text-amber-400">{sp.tier}</div>
+                <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{sp.name}</div>
+                {sp.details && <div className="text-xs text-slate-500 mt-1">{sp.details}</div>}
+              </div>
+            ))}
+          </div>
+        )}
 
         <h3 className="text-lg font-bold text-slate-900 dark:text-white pt-2">
           സംയുക്ത ക്ലബ്ബ് സഹകരണങ്ങൾ ({state.collaborations.length})
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {state.collaborations.map((c) => (
-            <div
-              key={c.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
-            >
-              <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                {c.partnerClubName} · {c.status}
+        {state.collaborations.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+            ഇതുവരെ സംയുക്ത ക്ലബ്ബ് സഹകരണങ്ങൾ ചേർത്തിട്ടില്ല.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {state.collaborations.map((c) => (
+              <div
+                key={c.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+              >
+                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+                  {c.partnerClubName} · {c.status}
+                </div>
+                <div className="text-base font-bold text-slate-900 dark:text-white mt-1">{c.projectTitle}</div>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{c.details}</p>
               </div>
-              <div className="text-base font-bold text-slate-900 dark:text-white mt-1">{c.projectTitle}</div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{c.details}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -1824,6 +1939,11 @@ export function ClubSectionsView({
         </form>
         )}
 
+        {filteredGallery.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+            ഇതുവരെ ഗാലറിയിൽ ഫോട്ടോകളോ വീഡിയോകളോ ചേർത്തിട്ടില്ല.
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {filteredGallery.map((g) => {
             const ytId = g.videoUrl ? extractYouTubeId(g.videoUrl) : '';
@@ -1875,6 +1995,7 @@ export function ClubSectionsView({
             );
           })}
         </div>
+        )}
       </div>
     );
   }
@@ -2075,6 +2196,11 @@ export function ClubSectionsView({
         </form>
         )}
 
+        {state.socialPosts.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+            ഇതുവരെ സോഷ്യൽ പോസ്റ്റുകൾ ചേർത്തിട്ടില്ല.
+          </div>
+        ) : (
         <div className={socialView === 'grid' ? 'grid grid-cols-1 sm:grid-cols-3 gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-5'}>
           {state.socialPosts.map((p) => (
             <div
@@ -2130,6 +2256,7 @@ export function ClubSectionsView({
             </div>
           ))}
         </div>
+        )}
       </div>
     );
   }
@@ -2222,6 +2349,11 @@ export function ClubSectionsView({
               </button>
             </form>
             )}
+            {artsAcademy.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+                ഇതുവരെ കലാപഠന ക്ലാസ്സുകൾ ചേർത്തിട്ടില്ല.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {artsAcademy.map((a) => (
                 <div key={a.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3">
@@ -2239,6 +2371,7 @@ export function ClubSectionsView({
                 </div>
               ))}
             </div>
+            )}
           </div>
         ) : (
           <>
@@ -2352,6 +2485,11 @@ export function ClubSectionsView({
               />
             </div>
 
+            {filteredArts.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+                ഇതുവരെ കലാ പരിപാടികളൊന്നും ചേർത്തിട്ടില്ല.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredArts.map((item) => (
                 <div
@@ -2386,6 +2524,7 @@ export function ClubSectionsView({
                 </div>
               ))}
             </div>
+            )}
           </>
         )}
       </div>
@@ -2583,6 +2722,11 @@ export function ClubSectionsView({
           </form>
           )}
 
+          {state.charity.length === 0 ? (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-slate-500">
+              ഇതുവരെ ജീവകാരുണ്യ പ്രവർത്തനങ്ങൾ ചേർത്തിട്ടില്ല.
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {state.charity.map((item) => (
               <div
@@ -2617,6 +2761,7 @@ export function ClubSectionsView({
               </div>
             ))}
           </div>
+          )}
         </>
       )}
     </div>

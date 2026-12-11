@@ -516,24 +516,37 @@ export function AccountingView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {books.journal.map((j) => (
-                    <tr key={j.id}>
-                      <td className="p-3 font-mono-num whitespace-nowrap">{j.date}</td>
-                      <td className="p-3 font-mono-num">{j.voucherNo}</td>
-                      <td className="p-3 font-semibold text-emerald-700 dark:text-emerald-400">{j.debitAccount}</td>
-                      <td className="p-3 font-semibold text-sky-700 dark:text-sky-400">{j.creditAccount}</td>
-                      <td className="p-3 text-slate-600 dark:text-slate-300">{j.narration}</td>
-                      <td className="p-3 text-right font-mono-num font-bold">
-                        ₹{j.amount.toLocaleString('en-IN')}
+                  {books.journal.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="p-6 text-center text-slate-500 dark:text-slate-400">
+                        ഇതുവരെ ജേർണൽ എൻട്രികൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    books.journal.map((j) => (
+                      <tr key={j.id}>
+                        <td className="p-3 font-mono-num whitespace-nowrap">{j.date}</td>
+                        <td className="p-3 font-mono-num">{j.voucherNo}</td>
+                        <td className="p-3 font-semibold text-emerald-700 dark:text-emerald-400">{j.debitAccount}</td>
+                        <td className="p-3 font-semibold text-sky-700 dark:text-sky-400">{j.creditAccount}</td>
+                        <td className="p-3 text-slate-600 dark:text-slate-300">{j.narration}</td>
+                        <td className="p-3 text-right font-mono-num font-bold">
+                          ₹{j.amount.toLocaleString('en-IN')}
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
           )}
 
           {accTab === 'ledger' && (
+            books.ledgers.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                ഇതുവരെ ലെഡ്ജർ വിവരങ്ങൾ ഒന്നും ലഭ്യമല്ല. വരവ്-ചെലവുകൾ ചേർക്കുമ്പോൾ തനിയെ തയ്യാറാകും.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {books.ledgers.map((l) => (
                 <div
@@ -568,6 +581,7 @@ export function AccountingView({
                 </div>
               ))}
             </div>
+            )
           )}
 
           {accTab === 'trial_pl' && (

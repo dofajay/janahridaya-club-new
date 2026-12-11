@@ -1,6 +1,7 @@
 export type TabId =
   | 'home'
   | 'club_all'
+  | 'committee'
   | 'social_commitment'
   | 'special_days'
   | 'vanithavedi'

@@ -647,6 +647,11 @@ export function WingsView({
           </form>
           )}
 
+          {academy.filter((a) => a.domain === (activeWing === 'balavedi' ? 'balavedi' : 'yuvajanavedi')).length === 0 ? (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              ഇതുവരെ അക്കാദമി / കോഴ്സുകൾ ഒന്നും ചേർത്തിട്ടില്ല.
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {academy
               .filter((a) => a.domain === (activeWing === 'balavedi' ? 'balavedi' : 'yuvajanavedi'))
@@ -681,6 +686,7 @@ export function WingsView({
                 </div>
               ))}
           </div>
+          )}
         </div>
       ) : activeWing === 'balavedi' && balavediTab === 'games' ? (
         <div className="space-y-5">
@@ -1074,6 +1080,11 @@ export function WingsView({
             </button>
           </form>
           )}
+          {balavediActivities.filter((a) => actFilter === 'എല്ലാം' || a.category.includes(actFilter.split(' ')[0])).length === 0 ? (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              ഇതുവരെ ബാലവേദി സൃഷ്ടികളോ പരിപാടികളോ ചേർത്തിട്ടില്ല.
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {balavediActivities
               .filter((a) => actFilter === 'എല്ലാം' || a.category.includes(actFilter.split(' ')[0]))
@@ -1090,6 +1101,7 @@ export function WingsView({
                 </div>
               ))}
           </div>
+          )}
         </div>
       ) : (
         <>

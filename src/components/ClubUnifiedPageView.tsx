@@ -53,6 +53,7 @@ import { ClubSectionsView } from './ClubSectionsView';
 
 export type UnifiedClubSectionId =
   | 'club_info'
+  | 'committee'
   | 'charity'
   | 'balavedi'
   | 'yuvajanavedi'
@@ -71,6 +72,7 @@ export type UnifiedClubSectionId =
 
 const SECTION_NAV: { id: UnifiedClubSectionId; label: string; icon: typeof Building2 }[] = [
   { id: 'club_info', label: 'ക്ലബ് വിവരങ്ങൾ', icon: Building2 },
+  { id: 'committee', label: 'മെയിൻ പാനൽ (ഭാരവാഹികൾ)', icon: Award },
   { id: 'charity', label: 'ചാരിറ്റി & ജീവകാരുണ്യം', icon: HeartHandshake },
   { id: 'balavedi', label: 'ബാലവേദി', icon: Sparkles },
   { id: 'yuvajanavedi', label: 'യുവജനവേദി', icon: Users },
@@ -309,6 +311,14 @@ export function ClubUnifiedPageView(props: ClubUnifiedPageViewProps) {
                 <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   ഔദ്യോഗിക ബന്ധപ്പെടൽ &amp; സംഭാവന
                 </div>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('committee')}
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-700 text-white cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5" />
+                  മെയിൻ പാനൽ (ഭാരവാഹികൾ) ({state.committee.length})
+                </button>
                 {state.settings.phone && (
                   <a
                     href={`tel:${state.settings.phone}`}
@@ -340,11 +350,11 @@ export function ClubUnifiedPageView(props: ClubUnifiedPageViewProps) {
           {/* Clean Tabular Key Counts */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
             {[
+              [state.committee.length, 'മെയിൻ പാനൽ (ഭാരവാഹികൾ)'],
               [state.members.length, 'ക്ലബ്ബ് അംഗങ്ങൾ'],
               [state.wings.filter((w) => w.wing === 'balavedi').length, 'ബാലവേദി'],
               [state.wings.filter((w) => w.wing === 'yuvajanavedi').length, 'യുവജനവേദി'],
               [state.wings.filter((w) => w.wing === 'vanithavedi').length, 'വനിതാവേദി'],
-              [state.books.length, 'ലൈബ്രറി പുസ്തകങ്ങൾ'],
               [`₹${books.netSurplus.toLocaleString('en-IN')}`, 'ക്ലബ്ബ് മിച്ചം / ബാലൻസ്'],
             ].map(([val, label]) => (
               <div
@@ -361,7 +371,12 @@ export function ClubUnifiedPageView(props: ClubUnifiedPageViewProps) {
         </div>
       </section>
 
-      {/* 2. ചാരിറ്റി & ജീവകാരുണ്യം */}
+      {/* 2. മെയിൻ പാനൽ — ഭരണസമിതി ഭാരവാഹികൾ */}
+      <section id="club-sec-committee" className="scroll-mt-36 pt-8 border-t border-slate-200 dark:border-slate-800">
+        <ClubSectionsView key="sec-committee" tab="committee" {...commonSectionProps} />
+      </section>
+
+      {/* 3. ചാരിറ്റി & ജീവകാരുണ്യം */}
       <section id="club-sec-charity" className="scroll-mt-36 pt-8 border-t border-slate-200 dark:border-slate-800">
         <ClubSectionsView key="sec-charity" tab="charity" {...commonSectionProps} />
       </section>

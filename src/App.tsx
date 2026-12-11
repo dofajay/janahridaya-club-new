@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Award,
   Bell,
   BookOpen,
   Calculator,
@@ -86,6 +87,7 @@ import { TravelView } from './components/TravelView';
 
 const UNIFIED_CLUB_TABS = new Set<TabId>([
   'club_all',
+  'committee',
   'charity',
   'balavedi',
   'yuvajanavedi',
@@ -106,6 +108,7 @@ const UNIFIED_CLUB_TABS = new Set<TabId>([
 const LS_STATE_KEY = 'jhk_club_state_v2';
 const LS_LANG_KEY = 'jhk_app_lang';
 const LS_DESKTOP_KEY = 'jhk_desktop_view_v2';
+const LS_SEED_CLEANED_KEY = 'jhk_seed_cleaned_v4';
 
 function loadSavedState(): ClubState {
   try {
@@ -180,6 +183,12 @@ function loadSavedState(): ClubState {
           })
         : INITIAL_STATE.travelPlaces;
 
+    const shouldStripSeed = !localStorage.getItem(LS_SEED_CLEANED_KEY);
+    const stripByIds = <T extends { id: string }>(arr: T[] | undefined, idsToRemove: Set<string>): T[] => {
+      const list = Array.isArray(arr) ? arr : [];
+      return shouldStripSeed ? list.filter((item) => !idsToRemove.has(item.id)) : list;
+    };
+
     const parsedSettings = { ...INITIAL_STATE.settings, ...(parsed.settings || {}) };
     if (parsedSettings.updateVersionCode === 17 && parsedSettings.updateVersionName === '2.2.0') {
       parsedSettings.updateVersionCode = CURRENT_APP_VERSION_CODE;
@@ -193,10 +202,34 @@ function loadSavedState(): ClubState {
       parsedSettings.place = DEFAULT_SETTINGS.place;
       parsedSettings.established = DEFAULT_SETTINGS.established;
     }
+    if (shouldStripSeed && parsedSettings.phone === '9447001001') {
+      parsedSettings.phone = '';
+    }
 
-    return {
+    const cleanedState: ClubState = {
       ...INITIAL_STATE,
       ...parsed,
+      committee: stripByIds(parsed.committee, new Set(['com-1', 'com-2', 'com-3'])),
+      members: stripByIds(parsed.members, new Set(['mem-1', 'mem-2', 'mem-3'])),
+      wings: stripByIds(
+        parsed.wings,
+        new Set(['wg-van-1', 'wg-van-2', 'wg-van-3', 'wg-yuva-1', 'wg-yuva-2', 'wg-bala-1', 'wg-bala-2'])
+      ),
+      socialCommitment: stripByIds(parsed.socialCommitment, new Set(['sc-1', 'sc-2', 'sc-3'])),
+      celebrations: stripByIds(parsed.celebrations, new Set(['cel-1'])),
+      accounts: stripByIds(parsed.accounts, new Set(['acc-1', 'acc-2', 'acc-3'])),
+      notices: stripByIds(parsed.notices, new Set(['not-1', 'not-2'])),
+      gallery: stripByIds(parsed.gallery, new Set(['gal-1', 'gal-2'])),
+      books: stripByIds(parsed.books, new Set(['bk-1', 'bk-2', 'bk-3'])),
+      bookHistory: stripByIds(parsed.bookHistory, new Set(['bh-1'])),
+      arts: stripByIds(parsed.arts, new Set(['art-1'])),
+      charity: stripByIds(parsed.charity, new Set(['chr-1'])),
+      balavedi: stripByIds(parsed.balavedi, new Set(['bal-1'])),
+      collaborations: stripByIds(parsed.collaborations, new Set(['col-1', 'col-2'])),
+      sponsors: stripByIds(parsed.sponsors, new Set(['sp-1'])),
+      tournaments: stripByIds(parsed.tournaments, new Set(['trn-1'])),
+      socialPosts: stripByIds(parsed.socialPosts, new Set(['spost-1', 'spost-2', 'spost-3'])),
+      academy: stripByIds(parsed.academy, new Set(['acd-sp-1', 'acd-art-1', 'acd-bal-1', 'acd-yuv-1'])),
       studySubjects: loadedSubjects,
       studyQuiz: loadedStudyQuiz,
       literatureItems:
@@ -204,20 +237,18 @@ function loadSavedState(): ClubState {
           ? parsed.literatureItems
           : INITIAL_STATE.literatureItems,
       travelPlaces: loadedTravelPlaces,
-      socialPosts:
-        Array.isArray(parsed.socialPosts) && parsed.socialPosts.length > 0
-          ? parsed.socialPosts
-          : INITIAL_STATE.socialPosts,
-      academy:
-        Array.isArray(parsed.academy) && parsed.academy.length > 0
-          ? parsed.academy
-          : INITIAL_STATE.academy,
       balavediQuiz:
         Array.isArray(parsed.balavediQuiz) && parsed.balavediQuiz.length > 0
           ? parsed.balavediQuiz
           : INITIAL_STATE.balavediQuiz,
       settings: parsedSettings,
     };
+
+    if (shouldStripSeed) {
+      localStorage.setItem(LS_SEED_CLEANED_KEY, '1');
+    }
+
+    return cleanedState;
   } catch {
     return INITIAL_STATE;
   }
@@ -576,6 +607,7 @@ export default function App() {
   const navItems: { id: TabId; label: string; icon: typeof Home }[] = [
     { id: 'home', label: t.home, icon: Home },
     { id: 'club_all', label: t.clubAll, icon: Landmark },
+    { id: 'committee', label: t.mainPanelCommittee, icon: Award },
     { id: 'social_commitment', label: t.socialCommitment, icon: Camera },
     { id: 'special_days', label: t.specialDays, icon: PartyPopper },
     { id: 'vanithavedi', label: t.vanithaVedi, icon: Users },

@@ -33,6 +33,7 @@ export interface TranslationStrings {
   mobileView: string;
   home: string;
   clubAll: string;
+  mainPanelCommittee: string;
   socialCommitment: string;
   specialDays: string;
   vanithaVedi: string;
@@ -96,6 +97,7 @@ const ML: TranslationStrings = {
   mobileView: 'മൊബൈൽ വ്യൂ',
   home: 'ഹോം',
   clubAll: 'ക്ലബ്ബ് (All-in-One)',
+  mainPanelCommittee: 'മെയിൻ പാനൽ (ഭാരവാഹികൾ)',
   socialCommitment: 'സാമൂഹിക പ്രതിബദ്ധത ചിത്രങ്ങൾ',
   specialDays: 'വിശേഷ ദിവസങ്ങളും ആഘോഷങ്ങളും',
   vanithaVedi: 'വനിതാ വേദി',
@@ -159,6 +161,7 @@ const EN: TranslationStrings = {
   mobileView: 'Mobile View',
   home: 'Home',
   clubAll: 'Club (All-in-One)',
+  mainPanelCommittee: 'Main Panel (Office Bearers)',
   socialCommitment: 'Social Commitment Gallery',
   specialDays: 'Special Days & Celebrations',
   vanithaVedi: 'Vanitha Vedi (Women)',
@@ -223,6 +226,7 @@ const HI: TranslationStrings = {
   mobileView: 'मोबाइल व्यू',
   home: 'होम',
   clubAll: 'क्लब (All-in-One)',
+  mainPanelCommittee: 'मुख्य पैनल (पदाधिकारी)',
   socialCommitment: 'सामाजिक प्रतिबद्धता चित्र',
   specialDays: 'विशेष दिवस एवं समारोह',
   vanithaVedi: 'वनिता वेदी (महिला मंच)',
@@ -282,6 +286,7 @@ const TA: TranslationStrings = {
   mobileView: 'மொபைல் காட்சி',
   home: 'முகப்பு',
   clubAll: 'கிளப் (All-in-One)',
+  mainPanelCommittee: 'முதன்மை குழு (நிர்வாகிகள்)',
   socialCommitment: 'சமூகப் பொறுப்பு படங்கள்',
   specialDays: 'சிறப்பு நாட்கள் & கொண்டாட்டங்கள்',
   vanithaVedi: 'வனிதா வேதி (மகளிர்)',

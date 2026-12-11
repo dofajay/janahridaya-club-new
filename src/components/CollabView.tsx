@@ -168,6 +168,11 @@ export function CollabView({
       </div>
 
       {/* Collaborations Grid */}
+      {filtered.length === 0 ? (
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          ഇതുവരെ സംയുക്ത ക്ലബ്ബ് പരിപാടികൾ ഒന്നും ചേർത്തിട്ടില്ല.
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {filtered.map((item) => {
           const clubs = item.participatingClubs?.length
@@ -288,6 +293,7 @@ export function CollabView({
           );
         })}
       </div>
+      )}
 
       {/* Add Joint Club Program Modal */}
       {isAdmin && modalOpen && (
