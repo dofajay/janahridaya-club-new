@@ -135,7 +135,7 @@ export function HomeDashboardView({
     {
       id: 'study',
       title: t.studyHub,
-      desc: 'ഫിസിക്സ്, മാത്‌സ്, ആസ്ട്രോഫിസിക്സ്, നിയമം (Law), GK, കേരളം, ഇന്ത്യ — ഏത് ഭാഷയിലും പഠനം',
+      desc: 'ചരിത്രം (കേരളം, ഇന്ത്യ, ലോകം), ഫിസിക്സ്, മാത്‌സ്, ആസ്ട്രോഫിസിക്സ്, നിയമം, GK — ഏത് ഭാഷയിലും പഠനം',
       count: `${state.studySubjects.length} വിഷയങ്ങൾ`,
       icon: BookOpen,
     },

@@ -1084,6 +1084,148 @@ export const INITIAL_STUDY_SUBJECTS: StudySubject[] = [
       },
     ],
   },
+  {
+    id: 'sub-history',
+    name: 'ചരിത്രം (History — കേരളം · ഇന്ത്യ · ലോകം)',
+    englishName: 'History (Kerala, India & World)',
+    category: 'ചരിത്രം & പൈതൃകം (History)',
+    description:
+      'കേരള ചരിത്രം (നവോത്ഥാനം, സാമ്രാജ്യങ്ങൾ, ഐക്യകേരളം), ഇന്ത്യൻ ചരിത്രം (സിന്ധുനദീതടം മുതൽ സ്വാതന്ത്ര്യ സമരം വരെ), ലോക ചരിത്രം (പ്രാചീന നാഗരികതകൾ, വിപ്ലവങ്ങൾ, ലോകയുദ്ധങ്ങൾ) എന്നിവ സമ്പൂർണ്ണമായി.',
+    coverImage: CLUB_IMAGES.celebrationStage,
+    accentColor: '#d97706',
+    youtubeChannels: [
+      {
+        name: 'Nissaaram! — കേരള · ഇന്ത്യ · ലോക ചരിത്രം',
+        handle: '@nissaaram',
+        url: 'https://www.youtube.com/@nissaaram',
+        searchUrl: 'https://www.youtube.com/results?search_query=Nissaaram+History+Kerala+India+World+Malayalam',
+        focus: 'കേരള നവോത്ഥാനം, ഇന്ത്യൻ ചരിത്രം & ലോക ചരിത്ര ഡോക്യുമെന്ററികൾ മലയാളത്തിൽ',
+        language: 'ml',
+      },
+      {
+        name: 'Kerala PSC History Academy (മലയാളം)',
+        handle: '@KeralaHistoryAcademy',
+        url: 'https://www.youtube.com/results?search_query=Kerala+India+World+History+Malayalam+Class',
+        searchUrl: 'https://www.youtube.com/results?search_query=Kerala+History+Indian+Freedom+Struggle+World+History+Malayalam',
+        focus: 'കേരളം, ഇന്ത്യ, ലോക ചരിത്ര ക്ലാസ്സുകളും PSC ടൈംലൈനും',
+        language: 'ml',
+      },
+      {
+        name: 'Safari TV / Charithram Enniloode Style Docs (ML)',
+        handle: '@SafariTV',
+        url: 'https://www.youtube.com/results?search_query=Malayalam+History+Documentary+Kerala+India+World',
+        searchUrl: 'https://www.youtube.com/results?search_query=Kerala+Renaissance+Indian+History+Malayalam+Documentary',
+        focus: 'ചരിത്ര സംഭവങ്ങളുടെയും നാഗരികതകളുടെയും മലയാളം ഡോക്യുമെന്ററികൾ',
+        language: 'ml',
+      },
+      {
+        name: 'CrashCourse World & History (English)',
+        handle: '@crashcourse',
+        url: 'https://www.youtube.com/@crashcourse',
+        searchUrl: 'https://www.youtube.com/results?search_query=Crash+Course+World+History+Playlist',
+        focus: 'Complete World History series from Agricultural Revolution to Globalization',
+        language: 'en',
+      },
+      {
+        name: 'StudyIQ / Indian & World History (English)',
+        handle: '@StudyIQEducation',
+        url: 'https://www.youtube.com/results?search_query=Indian+History+Ancient+Medieval+Modern+World+History+English',
+        searchUrl: 'https://www.youtube.com/results?search_query=Complete+Indian+History+and+World+History+English',
+        focus: 'Ancient, Medieval & Modern Indian History and World Wars in English',
+        language: 'en',
+      },
+    ],
+    topics: [
+      {
+        id: 'top-his-kerala',
+        title: '1. കേരള ചരിത്രം — പ്രാചീന കാലം മുതൽ ഐക്യകേരളം വരെ',
+        summary: 'സംഘകാലം, ചേരസാമ്രാജ്യം, നവോത്ഥാന പ്രസ്ഥാനങ്ങൾ, സ്വാതന്ത്ര്യ സമരം & 1956 ഐക്യകേരള രൂപീകരണം.',
+        details:
+          '• പ്രാചീന & മധ്യകാല കേരളം: സംഘകാലം (കുറിഞ്ഞി, മുല്ലൈ, മരുതം, നെയ്തൽ, പാലൈ), കുലശേഖര/ചേര സാമ്രാജ്യം (മഹോദയപുരം), കൊല്ലവർഷം ആരംഭം (AD 825), മാമാങ്കം, കോഴിക്കോട് സാമൂതിരി, കൊച്ചി, വേണാട് (തിരുവിതാംകൂർ — മാർത്താണ്ഡവർമ്മ & കുളച്ചൽ യുദ്ധം 1741).\n• കൊളോണിയൽ വിരുദ്ധ പോരാട്ടങ്ങൾ: വാസ്കോ ഡ ഗാമയുടെ വരവ് (1498 കാപ്പാട്), ആറ്റിങ്ങൽ കലാപം (1721), പഴശ്ശിരാജയുടെ ചെറുത്തുനിൽപ്പ്, വേലുത്തമ്പി ദളവയുടെ കുണ്ടറ വിളംബരം (1809), പാലിയത്തച്ചൻ, മലബാർ കലാപം (1921), പുന്നപ്ര-വയലാർ സമരം (1946).\n• കേരള നവോത്ഥാനം: ശ്രീനാരായണ ഗുരു (അരുവിപ്പുറം പ്രതിഷ്ഠ 1888), അയ്യങ്കാളി (വില്ലുവണ്ടി സമരം 1893, സാധുജന പരിപാലന സംഘം 1907), ചട്ടമ്പിസ്വാമികൾ, ചാവറയച്ചൻ, വക്കം മൗലവി, പൊയ്കയിൽ യോഹന്നാൻ, മന്നത്ത് പത്മനാഭൻ, വി.ടി. ഭട്ടതിരിപ്പാട്.\n• പ്രധാന സമരങ്ങളും സാമൂഹ്യ മുന്നേറ്റങ്ങളും: ചാന്നാർ ലഹള, മലയാളി മെമ്മോറിയൽ (1891), ഈഴവ മെമ്മോറിയൽ (1896), വൈക്കം സത്യാഗ്രഹം (1924), ഗുരുവായൂർ സത്യാഗ്രഹം (1931), ക്ഷേത്രപ്രവേശന വിളംബരം (1936 നവംബർ 12).\n• ആധുനിക കേരളം: 1956 നവംബർ 1-ന് ഐക്യകേരള രൂപീകരണം, 1957-ൽ ആദ്യ ജനാധിപത്യ സർക്കാർ, ഭൂപരിഷ്കരണം, 100% സാക്ഷരത (1991), ജനകീയാസൂത്രണം.',
+        photos: [CLUB_IMAGES.celebrationStage],
+        videos: [
+          {
+            title: 'കേരള ചരിത്രവും നവോത്ഥാനവും (Malayalam)',
+            url: 'https://www.youtube.com/results?search_query=Kerala+History+Renaissance+Complete+Malayalam+Class',
+            language: 'ml',
+          },
+          {
+            title: 'Kerala History & Renaissance Documentary (English)',
+            url: 'https://www.youtube.com/results?search_query=Kerala+History+and+Renaissance+Documentary+English',
+            language: 'en',
+          },
+        ],
+        date: '2026-12-10',
+        createdAt: Date.now(),
+      },
+      {
+        id: 'top-his-india',
+        title: '2. ഇന്ത്യൻ ചരിത്രം — പ്രാചീന, മധ്യകാല, ആധുനിക യുഗങ്ങൾ',
+        summary: 'സിന്ധുനദീതട സംസ്കാരം, മൗര്യ-ഗുപ്ത-മുഗൾ-മറാത്ത കാലഘട്ടങ്ങൾ & ഇന്ത്യൻ സ്വാതന്ത്ര്യ സമരം.',
+        details:
+          '• പ്രാചീന ഇന്ത്യ: സിന്ധുനദീതട സംസ്കാരം (ഹാരപ്പ, മോഹൻജൊദാരോ — BC 2500), വേദകാലം, ബുദ്ധ-ജൈന മതങ്ങൾ, മഗധ സാമ്രാജ്യം, മൗര്യ സാമ്രാജ്യം (ചന്ദ്രഗുപ്ത മൗര്യൻ, കലിംഗ യുദ്ധവും അശോകചക്രവർത്തിയും), സുവർണ്ണകാലമായ ഗുപ്ത സാമ്രാജ്യം (ആര്യഭട്ടൻ, കാളിദാസൻ), ചോള-പല്ലവ-രാഷ്ട്രകൂട-വിജയനഗര സാമ്രാജ്യങ്ങൾ.\n• മധ്യകാല ഇന്ത്യ: ഡൽഹി സുൽത്താനേറ്റ് (1206–1526), ഭക്തി-സൂഫി പ്രസ്ഥാനങ്ങൾ (കബീർ, ഗുരു നാനാക്ക്, മീരാബായ്), മുഗൾ സാമ്രാജ്യം (ബാബർ 1526, അക്ബർ, ഷാജഹാൻ), മറാത്ത സാമ്രാജ്യം (ഛത്രപതി ശിവാജി മഹാരാജ് 1674).\n• ബ്രിട്ടീഷ് ഭരണവും പ്രതിരോധവും: പ്ലാസി യുദ്ധം (1757), ബക്സാർ യുദ്ധം (1764), 1857-ലെ ഒന്നാം സ്വാതന്ത്ര്യ സമരം (മംഗൾ പാണ്ഡെ, റാണി ലക്ഷ്മിഭായ്, താന്തിയാ തോപ്പി).\n• സ്വാതന്ത്ര്യ സമര ചരിത്രം: ഇന്ത്യൻ നാഷണൽ കോൺഗ്രസ് (1885), ബംഗാൾ വിഭജനം & സ്വദേശി പ്രസ്ഥാനം (1905), ജാലിയൻവാലാബാഗ് കൂട്ടക്കൊല (1919), ഗാന്ധിജിയുടെ നേതൃത്വത്തിൽ നിസ്സഹകരണ പ്രസ്ഥാനം (1920), ദണ്ഡി മാർച്ച് & നിയമലംഘനം (1930), ഭഗത് സിംഗ് & വിപ്ലവ പ്രസ്ഥാനങ്ങൾ, ക്വിറ്റ് ഇന്ത്യ സമരം (1942), സുഭാഷ് ചന്ദ്ര ബോസ് & ഐ.എൻ.എ (INA).\n• സ്വാതന്ത്ര്യവും റിപ്പബ്ലിക്കും: 1947 ഓഗസ്റ്റ് 15-ന് സ്വാതന്ത്ര്യം, ഡോ. ബി.ആർ. അംബേദ്കറുടെ നേതൃത്വത്തിൽ ഭരണഘടന നിർമ്മാണം, 1950 ജനുവരി 26-ന് ഇന്ത്യ റിപ്പബ്ലിക്കായി, ഹരിത വിപ്ലവവും ബഹിരാകാശ കുതിപ്പും.',
+        photos: [CLUB_IMAGES.travelHimalayas],
+        videos: [
+          {
+            title: 'ഇന്ത്യൻ ചരിത്രവും സ്വാതന്ത്ര്യ സമരവും (Malayalam)',
+            url: 'https://www.youtube.com/results?search_query=Indian+History+Ancient+Medieval+Modern+Malayalam+Class',
+            language: 'ml',
+          },
+          {
+            title: 'Complete Indian History Timeline (English)',
+            url: 'https://www.youtube.com/results?search_query=Indian+History+Ancient+Medieval+Modern+Complete+English',
+            language: 'en',
+          },
+        ],
+        date: '2026-12-10',
+        createdAt: Date.now(),
+      },
+      {
+        id: 'top-his-world',
+        title: '3. ലോക ചരിത്രം — നാഗരികതകൾ, വിപ്ലവങ്ങൾ & ആധുനിക ലോകം',
+        summary: 'മെസൊപ്പൊട്ടാമിയ, ഈജിപ്ത്, ഗ്രീസ്-റോം, നവോത്ഥാനം, വിപ്ലവങ്ങൾ, 2 ലോകയുദ്ധങ്ങൾ & ബഹിരാകാശ യുഗം.',
+        details:
+          '• പ്രാചീന ലോക നാഗരികതകൾ: മെസൊപ്പൊട്ടാമിയ (സുമേറിയൻ, ബാബിലോണിയൻ — ക്യൂണിഫോം എഴുത്ത്), ഈജിപ്ത് (നൈൽ നദി, പിരമിഡുകൾ, ഹൈറോഗ്ലിഫിക്സ്), ചൈനീസ് നാഗരികത (കടലാസ്, അച്ചടി, കോമ്പസ്, സിൽക്ക് റൂട്ട്), ഗ്രീക്ക് നാഗരികത (ജനാധിപത്യം, സോക്രട്ടീസ്, പ്ലേറ്റോ, അരിസ്റ്റോട്ടിൽ, ഒളിമ്പിക്സ്), റോമൻ സാമ്രാജ്യം.\n• മധ്യകാലവും നവോത്ഥാനവും (Renaissance): ഇസ്ലാമിക ശാസ്ത്ര-ഗണിത സുവർണ്ണകാലം, യൂറോപ്യൻ നവോത്ഥാനം (14–17 നൂറ്റാണ്ടുകൾ — ലിയനാർഡോ ഡാ വിഞ്ചി, മൈക്കലാഞ്ചലോ, ഗുട്ടൻബർഗ് പ്രിന്റിംഗ് പ്രസ്സ്, ഗലീലിയോ), ഭൂമിശാസ്ത്ര പര്യവേക്ഷണങ്ങൾ.\n• ആധുനിക വിപ്ലവങ്ങൾ: വ്യവസായ വിപ്ലവം (Industrial Revolution — ആവി എഞ്ചിനും യന്ത്രവൽക്കരണവും), അമേരിക്കൻ സ്വാതന്ത്ര്യ പ്രഖ്യാപനം (1776), ഫ്രഞ്ച് വിപ്ലവം (1789 — സ്വാതന്ത്ര്യം, സമത്വം, സാഹോദര്യം), റഷ്യൻ വിപ്ലവം (1917).\n• ലോകമഹായുദ്ധങ്ങളും ആഗോള സമാധാനവും: ഒന്നാം ലോകമഹായുദ്ധം (1914–1918), ലീഗ് ഓഫ് നേഷൻസ്, 1929 മഹാസാമ്പത്തിക മാന്ദ്യം, രണ്ടാം ലോകമഹായുദ്ധം (1939–1945), ഹിരോഷിമ-നാഗസാക്കി, ഐക്യരാഷ്ട്രസഭ (UN) രൂപീകരണം (1945 ഒക്ടോബർ 24).\n• സമകാലിക ലോക ചരിത്രം: ശീതയുദ്ധം (Cold War, 1947–1991), ഏഷ്യ-ആഫ്രിക്കൻ രാജ്യങ്ങളുടെ സ്വാതന്ത്ര്യ ലബ്ധി (Decolonization), ബെർലിൻ മതിൽ തകർക്കൽ (1989), ബഹിരാകാശ യുഗം (സ്പുട്നിക് 1957, നീൽ ആംസ്ട്രോങ് ചന്ദ്രനിൽ 1969), ഇന്റർനെറ്റ് & AI യുഗം.',
+        photos: [CLUB_IMAGES.studyCosmos],
+        videos: [
+          {
+            title: 'ലോക ചരിത്രം — നാഗരികതകൾ മുതൽ ലോകയുദ്ധങ്ങൾ വരെ (Malayalam)',
+            url: 'https://www.youtube.com/results?search_query=World+History+Malayalam+Nissaaram+Class',
+            language: 'ml',
+          },
+          {
+            title: 'CrashCourse World History Full Series (English)',
+            url: 'https://www.youtube.com/results?search_query=Crash+Course+World+History+Complete',
+            language: 'en',
+          },
+        ],
+        date: '2026-12-10',
+        createdAt: Date.now(),
+      },
+      {
+        id: 'top-his-timeline',
+        title: '4. കേരളം · ഇന്ത്യ · ലോകം — പ്രധാന ചരിത്ര വർഷങ്ങൾ (Timeline)',
+        summary: 'പരീക്ഷകൾക്കും പൊതുവിജ്ഞാനത്തിനുമായി നിർണ്ണായക ചരിത്ര തീയതികളുടെ സംഗ്രഹം.',
+        details:
+          '• BC 2500: സിന്ധുനദീതട സംസ്കാരം | BC 321: മൗര്യ സാമ്രാജ്യം\n• AD 825: കൊല്ലവർഷം ആരംഭം | 1498: വാസ്കോ ഡ ഗാമ കാപ്പാട് എത്തുന്നു\n• 1721: ആറ്റിങ്ങൽ കലാപം | 1741: കുളച്ചൽ യുദ്ധം\n• 1776: അമേരിക്കൻ സ്വാതന്ത്ര്യം | 1789: ഫ്രഞ്ച് വിപ്ലവം\n• 1809: വേലുത്തമ്പി ദളവയുടെ കുണ്ടറ വിളംബരം | 1857: ഇന്ത്യയുടെ ഒന്നാം സ്വാതന്ത്ര്യ സമരം\n• 1885: ഇന്ത്യൻ നാഷണൽ കോൺഗ്രസ് | 1888: അരുവിപ്പുറം പ്രതിഷ്ഠ (ശ്രീനാരായണ ഗുരു)\n• 1893: അയ്യങ്കാളിയുടെ വില്ലുവണ്ടി സമരം | 1914–1918: ഒന്നാം ലോകമഹായുദ്ധം\n• 1917: റഷ്യൻ വിപ്ലവം | 1924: വൈക്കം സത്യാഗ്രഹം | 1930: ദണ്ഡി മാർച്ച്\n• 1936 നവംബർ 12: ക്ഷേത്രപ്രവേശന വിളംബരം | 1939–1945: രണ്ടാം ലോകമഹായുദ്ധം\n• 1945 ഒക്ടോബർ 24: ഐക്യരാഷ്ട്രസഭ (UN) രൂപീകരണം | 1947 ഓഗസ്റ്റ് 15: ഇന്ത്യൻ സ്വാതന്ത്ര്യം\n• 1950 ജനുവരി 26: ഇന്ത്യൻ റിപ്പബ്ലിക് | 1956 നവംബർ 1: ഐക്യകേരള രൂപീകരണം\n• 1969 ജൂലൈ 20: മനുഷ്യൻ ചന്ദ്രനിൽ ഇറങ്ങുന്നു (അപ്പോളോ 11).',
+        photos: [CLUB_IMAGES.natureForest],
+        videos: [
+          {
+            title: 'Important History Years Timeline — Kerala, India, World (Malayalam)',
+            url: 'https://www.youtube.com/results?search_query=Important+History+Years+Kerala+India+World+Malayalam+PSC',
+            language: 'ml',
+          },
+          {
+            title: 'History of the Entire World Timeline (English)',
+            url: 'https://www.youtube.com/results?search_query=World+History+Timeline+Documentary+English',
+            language: 'en',
+          },
+        ],
+        date: '2026-12-10',
+        createdAt: Date.now(),
+      },
+    ],
+  },
 ];
 
 export const INITIAL_STUDY_QUIZ: StudyQuizQuestion[] = [
@@ -1142,6 +1284,54 @@ export const INITIAL_STUDY_QUIZ: StudyQuizQuestion[] = [
     options: ['15 ദിവസം', '30 ദിവസം', '60 ദിവസം', '90 ദിവസം'],
     answerIndex: 1,
     explanation: 'സാധാരണയായി 30 ദിവസത്തിനകവും (ജീവനോ സ്വാതന്ത്ര്യമോ സംബന്ധിച്ച കാര്യങ്ങളിൽ 48 മണിക്കൂറിനകവും) മറുപടി ലഭിക്കണം.',
+  },
+  {
+    id: 'sq-8',
+    subjectId: 'sub-history',
+    question: '1741-ലെ കുളച്ചൽ യുദ്ധത്തിൽ ഡച്ചുകാരെ പരാജയപ്പെടുത്തിയ തിരുവിതാംകൂർ ഭരണാധികാരി ആരാണ്?',
+    options: ['പഴശ്ശിരാജ', 'മാർത്താണ്ഡവർമ്മ', 'ധർമ്മരാജ', 'ശക്തൻ തമ്പുരാൻ'],
+    answerIndex: 1,
+    explanation: 'ഒരു യൂറോപ്യൻ ശക്തിയെ ഇന്ത്യൻ രാജാവ് നേരിട്ടുള്ള യുദ്ധത്തിൽ പരാജയപ്പെടുത്തിയ ആദ്യ ചരിത്ര സംഭവമായിരുന്നു 1741-ലെ കുളച്ചൽ യുദ്ധം.',
+  },
+  {
+    id: 'sq-9',
+    subjectId: 'sub-history',
+    question: 'കേരള നവോത്ഥാന ചരിത്രത്തിൽ 1893-ൽ വില്ലുവണ്ടി സമരം നയിച്ച മഹാനായ സാമൂഹിക പരിഷ്കർത്താവ് ആര്?',
+    options: ['ശ്രീനാരായണ ഗുരു', 'മന്നത്ത് പത്മനാഭൻ', 'മഹാത്മാ അയ്യങ്കാളി', 'ചട്ടമ്പിസ്വാമികൾ'],
+    answerIndex: 2,
+    explanation: 'പൊതുവഴിയിലൂടെ സഞ്ചരിക്കാനുള്ള അവകാശത്തിനായി 1893-ൽ വെങ്ങാനൂരിൽ അയ്യങ്കാളി വില്ലുവണ്ടി സമരം നയിച്ചു.',
+  },
+  {
+    id: 'sq-10',
+    subjectId: 'sub-history',
+    question: '1936 നവംബർ 12-ന് ചരിത്രപ്രസിദ്ധമായ ക്ഷേത്രപ്രവേശന വിളംബരം പുറപ്പെടുവിച്ച ഭരണാധികാരി ആരാണ്?',
+    options: ['ശ്രീ ചിത്തിര തിരുനാൾ ബാലരാമവർമ്മ', 'ശ്രീ മൂലം തിരുനാൾ', 'സ്വാതി തിരുനാൾ', 'ഗൗരി ലക്ഷ്മിബായി'],
+    answerIndex: 0,
+    explanation: 'തിരുവിതാംകൂറിൽ എല്ലാ ഹിന്ദുക്കൾക്കും ക്ഷേത്രപ്രവേശനം അനുവദിച്ച വിളംബരം 1936 നവംബർ 12-ന് ശ്രീ ചിത്തിര തിരുനാൾ പുറപ്പെടുവിച്ചു.',
+  },
+  {
+    id: 'sq-11',
+    subjectId: 'sub-history',
+    question: 'ഇന്ത്യൻ ചരിത്രത്തിൽ "സുവർണ്ണകാലം" (Golden Age) എന്നറിയപ്പെടുന്ന സാമ്രാജ്യം ഏതാണ്?',
+    options: ['മൗര്യ സാമ്രാജ്യം', 'ഗുപ്ത സാമ്രാജ്യം', 'ചോള സാമ്രാജ്യം', 'മുഗൾ സാമ്രാജ്യം'],
+    answerIndex: 1,
+    explanation: 'ശാസ്ത്രം, ഗണിതം (ആര്യഭട്ടൻ), സാഹിത്യം (കാളിദാസൻ), കല എന്നിവയിൽ കൈവരിച്ച വളർച്ച കാരണം ഗുപ്ത കാലഘട്ടം ഇന്ത്യൻ ചരിത്രത്തിലെ സുവർണ്ണകാലം എന്നറിയപ്പെടുന്നു.',
+  },
+  {
+    id: 'sq-12',
+    subjectId: 'sub-history',
+    question: '"സ്വാതന്ത്ര്യം, സമത്വം, സാഹോദര്യം" എന്ന മുദ്രാവാക്യം ലോകത്തിന് നൽകിയ വിപ്ലവം ഏതാണ്?',
+    options: ['അമേരിക്കൻ വിപ്ലവം (1776)', 'ഫ്രഞ്ച് വിപ്ലവം (1789)', 'റഷ്യൻ വിപ്ലവം (1917)', 'വ്യവസായ വിപ്ലവം'],
+    answerIndex: 1,
+    explanation: '1789-ലെ ഫ്രഞ്ച് വിപ്ലവമാണ് Liberty, Equality, Fraternity എന്ന ആധുനിക ജനാധിപത്യ മുദ്രാവാക്യം ലോകത്തിന് നൽകിയത്.',
+  },
+  {
+    id: 'sq-13',
+    subjectId: 'sub-history',
+    question: 'രണ്ടാം ലോകമഹായുദ്ധത്തിന് ശേഷം ഐക്യരാഷ്ട്രസഭ (United Nations) രൂപീകൃതമായ വർഷവും തീയതിയും?',
+    options: ['1918 നവംബർ 11', '1945 ഒക്ടോബർ 24', '1947 ഓഗസ്റ്റ് 15', '1950 ജനുവരി 26'],
+    answerIndex: 1,
+    explanation: 'ആഗോള സമാധാനത്തിനായി 1945 ഒക്ടോബർ 24-ന് ഐക്യരാഷ്ട്രസഭ (UN) നിലവിൽ വന്നു.',
   },
 ];
 

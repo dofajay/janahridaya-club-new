@@ -347,10 +347,10 @@ export function StudyHubView({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            പഠനം — അറിവിന്റെയും ശാസ്ത്രത്തിന്റെയും നിയമത്തിന്റെയും ലോകം
+            പഠനം — അറിവിന്റെയും ശാസ്ത്രത്തിന്റെയും ചരിത്രത്തിന്റെയും ലോകം
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            ഫിസിക്സ്, ഗണിതം, കെമിസ്ട്രി, ആസ്ട്രോഫിസിക്സ്, നിയമം (Law), കമ്പ്യൂട്ടർ, ക്വിസ്, GK, കേരളം, ഇന്ത്യ, ലോകം — ഏത് ഭാഷയിലും പഠിക്കാം.
+            ചരിത്രം (കേരളം, ഇന്ത്യ, ലോകം), ഫിസിക്സ്, ഗണിതം, കെമിസ്ട്രി, ആസ്ട്രോഫിസിക്സ്, നിയമം (Law), കമ്പ്യൂട്ടർ, ക്വിസ്, GK — ഏത് ഭാഷയിലും പഠിക്കാം.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -600,7 +600,7 @@ export function StudyHubView({
                     ഏത് ഭാഷയിലും പഠിക്കാം (Study Any Subject in Any Language)
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    നിയമം, ഫിസിക്സ്, ഗണിതം, കെമിസ്ട്രി, ആസ്ട്രോഫിസിക്സ്, GK എന്നിവയെല്ലാം നിങ്ങൾക്കിഷ്ടമുള്ള ഇന്ത്യൻ / ലോക ഭാഷയിലേക്ക് മാറ്റി പഠിക്കാം.
+                    ചരിത്രം (കേരളം · ഇന്ത്യ · ലോകം), നിയമം, ഫിസിക്സ്, ഗണിതം, കെമിസ്ട്രി, ആസ്ട്രോഫിസിക്സ്, GK എന്നിവയെല്ലാം നിങ്ങൾക്കിഷ്ടമുള്ള ഇന്ത്യൻ / ലോക ഭാഷയിലേക്ക് മാറ്റി പഠിക്കാം.
                   </p>
                 </div>
               </div>
